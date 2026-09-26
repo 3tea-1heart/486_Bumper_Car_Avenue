@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101215"><meta name="description" content="碰碰车大道486号。怪话、图像、我们这些人。一条由聊天记录组成的街道。">
+  <title>碰碰车大道 486号 · 街道仍在营业 · 正式版</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="exhibition.css"><link rel="stylesheet" href="world.css"><link rel="stylesheet" href="release.css">
+  <script src="content.js" defer></script><script src="app.js" defer></script><script src="exhibition.js" defer></script><script src="world.js" defer></script><script src="release.js" defer></script>
+</head>
+<body class="world-mode">
+<a class="skip" href="#mapViewport">跳到街道</a>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-number">486</span><span>碰碰车大道<small>BUMPER CAR AVENUE</small></span></a>
+  <nav aria-label="街道导航"><a href="#residents">我们这些人</a><a href="#printshop">怪话复印店</a><a href="#gallery">掉帧的房间</a><a href="#archive">街道档案</a></nav>
+  <div class="header-tools"><button class="map-button" id="mapBtn">地图 ↗</button><button class="pocket-button" id="pocketBtn" aria-label="打开口袋">口袋 <span id="pocketCount">0</span></button></div>
+</header>
+<div id="worldRoot">
+<section class="world-map-view" id="worldMapView" aria-label="碰碰车大道开放街区">
+  <div class="world-intro"><div><span>OPEN NEIGHBORHOOD / 486</span><h1>碰碰车大道<span>你想去哪儿，就去哪儿。</span></h1></div><div class="world-tools"><button id="worldSettings">偏好设置 ⚙</button><button id="worldEncounter">偶遇一下 ✳</button><button id="worldIndex">地点索引 ↗</button></div></div>
+  <div class="map-viewport" id="mapViewport" tabindex="0" aria-label="拖动地图探索，或使用地点索引"><div class="map-canvas" id="mapCanvas"><svg class="world-roads" viewBox="0 0 1600 1120" aria-hidden="true"><path class="road-edge" d="M-20 380 C300 380 300 650 600 650 S900 340 1220 340 S1400 720 1630 720 M520 -20 C520 230 720 250 720 520 S1000 740 1000 1140 M-20 900 Q370 730 700 880 T1630 890"/><path class="road-line" d="M-20 380 C300 380 300 650 600 650 S900 340 1220 340 S1400 720 1630 720 M520 -20 C520 230 720 250 720 520 S1000 740 1000 1140 M-20 900 Q370 730 700 880 T1630 890"/></svg><div class="district-label district-a">噪 声 北 街<small>NOISE DISTRICT</small></div><div class="district-label district-b">我们住在这里<small>PEOPLE LIVE HERE</small></div><div class="district-label district-c">温 柔 的 南 边<small>TAKE YOUR TIME</small></div><div id="worldBuildings"></div><div class="world-marker" id="worldMarker">你<span>YOU ARE HERE</span></div></div><div class="map-hint">拖动地图 · 点门牌进入 · 没有规定路线</div><div class="map-zoom"><button id="zoomOut" aria-label="缩小地图">−</button><button id="zoomReset">全景</button><button id="zoomIn" aria-label="放大地图">＋</button></div></div>
+  <div class="world-bottom"><span id="worldWeather">今晚的天气：适合随便走走。</span><span id="worldFootprints">尚未留下脚印</span><button id="worldRestShortcut">找地方坐一会儿 ☾</button></div>
+</section>
+<section class="world-room" id="worldRoom" hidden><div class="room-toolbar"><button id="exitRoom">← 回到街道</button><div><small id="worldRoomArea">486 / ROOM</small><h2 id="worldRoomTitle"></h2></div><button id="roomNeighbor">隔壁有什么 ↗</button></div><div id="worldRoomContent"></div></section>
+</div>
+<main id="main">
+<div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+<section class="hero" id="home">
+  <div class="hero-top"><span>私人街道 / PUBLIC DAYDREAM</span><span>2025.12 — 2026.09</span><span class="open-sign">街道仍在营业 ↗</span></div>
+  <div class="hero-title"><div><span class="hero-kicker">欢迎来到，</span><h1>碰碰车<span>大 道</span></h1></div><div class="address"><span>门牌号码</span><strong>486</strong><span>请随意串门。<br>这里有人认识你。</span></div></div>
+  <div class="hero-collage">
+    <img class="hero-night" src="assets/hero.webp" alt="蓝色夜光里的DJ小女孩">
+    <div class="hero-shade"></div>
+    <div class="hero-poem"><span class="eyebrow">末班车没有时刻表</span><p>今晚我的大运<br>将开往<span>你所在的地方</span></p><button class="yellow-button" id="wanderBtn">沿街走走 <span>↗</span></button></div>
+    <button class="collage-piece computer" data-photo="g3" aria-label="查看机器也会爱海报"><img src="assets/gallery-3.webp" alt="机器也会爱的旧电脑海报"><span class="piece-label">01 / 机器也会爱</span></button>
+    <button class="collage-piece stair" data-photo="g7" aria-label="查看楼梯间照片"><img src="assets/gallery-7.webp" alt="挂着红色标语的楼梯间"><span class="piece-label">入口在这里 ↓</span></button>
+    <button class="collage-piece cat" data-photo="c7" aria-label="查看路过一只猫"><img src="assets/chat-7.webp" alt="一只伸出舌头的小猫"></button>
+    <div class="hero-stamp" aria-hidden="true">怪话经<br>编辑中<span>✳ 486 ✳</span></div>
+  </div>
+  <div class="hero-bottom"><span>记得来我家吃饭，我家在碰碰车大道486号。</span><button data-context="112">翻到这句话 ↗</button><span class="scroll-note">SCROLL TO WANDER ↓</span></div>
+</section>
+<div class="ticker" aria-hidden="true"><div>你只需要有一句怪话就足够了 ✳ 人格是最好的礼物 ✳ 我到代数学家咖啡了，你们人呢 ✳ 你只需要有一句怪话就足够了 ✳ 人格是最好的礼物 ✳</div></div>
+<section class="street-atlas section" id="atlas"><div class="section-heading"><div><span class="section-number">街道总图 / YOU ARE SOMEWHERE</span><h2>这里的路，<br>由我们说过的话铺成。</h2></div><div class="exhibition-controls"><button id="moodBtn" aria-pressed="false">夜间营业 ◐</button><button id="motionBtn" aria-pressed="true">动态：开</button><button id="soundBtn" aria-pressed="false">合成声景：关 ♪</button></div></div><div class="atlas-layout"><div class="atlas-board" id="atlasBoard"><svg class="atlas-lines" viewBox="0 0 1000 530" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 H1000 M0 370 H1000 M240 0 V530 M740 0 V530"/></svg><div id="atlasPlaces"></div><div class="atlas-address">486<span>你可以在这里迷路</span></div></div><aside class="atlas-note"><span>策展手记 / 001</span><p>一张怪图和一句情话，<br>可以是隔壁邻居。</p><p>这条街没有统一的天气。<br>有人在复读，有人在梦里，<br>有人刚好推开一扇门。</p><span class="visited-count" id="visitedCount">尚未留下脚印</span><button class="text-button" id="routeBtn">拿一张夜游路线 ↗</button></aside></div></section>
+<section class="notice-section section" id="notice">
+  <div class="section-side"><span class="section-number">01 / 街道办</span><h2>今日<br>不办正事。</h2><p>一些公告，一些计划，<br>一些本来就要说的话。</p><button class="text-button" data-context="10900">打开街道最早的蓝图 ↗</button></div>
+  <div class="notice-board">
+    <article class="notice-paper"><span class="red-text">碰碰车大道街道办 · 留言</span><h3>你只需要有一句<br>怪话就足够了</h3><p>“我要给碰碰车大道486号<br>写一篇超棒的招新公告”</p><div class="paper-footer"><span>2025.12.28<br>聊天摘录</span><button data-context="1689" aria-label="阅读招新公告的聊天上下文">↗</button></div><span class="red-seal" aria-hidden="true">准予<br>闲逛</span></article>
+    <button class="goals-paper" data-photo="g1"><span class="tape"></span><img src="assets/gallery-1.webp" alt="2026年新目标备忘录"><span>居民计划 · 点开看看</span></button>
+    <button class="cat-note" data-photo="c18"><img loading="lazy" src="assets/chat-18.webp" alt="大摇大摆进群表情图"><span>新来的，别站门口。</span></button>
+  </div>
+</section>
+<section class="time-tram section" id="tram"><div class="section-heading"><div><span class="section-number">时间电车 / LINE 486</span><h2>下一站，<span id="monthTitle">2025.12</span></h2></div><p>把时间往回拨一点。<br>那时候我们在说什么？</p></div><div class="tram-layout"><div class="tram-window"><img id="tramImage" src="assets/extra-119.webp" alt="时间电车的窗外"><div class="window-caption"><span id="monthCount"></span><span>WINDOW SEAT / 靠窗的位置</span></div></div><div class="tram-ticket"><span class="ticket-punch">486 / 单程有效</span><div id="monthQuote"></div><div class="tram-actions"><button id="monthPrev" aria-label="前一个月">←</button><button id="monthShuffle">换一个座位 ↗</button><button id="monthNext" aria-label="后一个月">→</button></div></div></div><label class="month-range">拖动时刻表<input id="monthRange" type="range" min="0" max="9" value="0" step="1" aria-label="选择月份"></label><div class="month-stops" id="monthStops"></div></section>
+<section class="residents section" id="residents">
+  <div class="section-heading"><div><span class="section-number">02 / 人格公寓</span><h2>我们这些人<span class="scribble">与另外一些我</span></h2></div><p>人格是最好的礼物。<br><button class="text-button" data-context="10151">读一读当时的话 ↗</button></p></div>
+  <div class="resident-grid" id="residentGrid"></div>
+  <div class="resident-foot"><span>九个房间，许多名字。点击门牌，串一次门。</span><button class="text-button" id="peopleBtn">还有住在这条街上的人 ↗</button></div>
+</section>
+<section class="printshop section" id="printshop">
+  <div class="print-heading"><span class="section-number">03 / COPY · PASTE · REPEAT</span><span>营业项目：怪话 / 复读 / 轻微变形</span></div>
+  <div class="print-layout"><div class="print-intro"><h2>486<br>复印店<span>✳</span></h2><p>有些话说一遍不够。<br>有些话，下一位会改掉一个字。</p><div class="print-controls"><button class="ink-button" id="printBtn">再印一张 ↗</button><button class="text-button" id="resetPrint">收好纸张</button></div><span class="print-counter" id="printCounter" aria-live="polite">01 / 04</span></div><div class="copy-stack" id="copyStack"></div></div>
+  <div class="quote-strip"><span>街头听来的</span><button data-context="25756">“你们这里哪个哲学最贵？能和我的泡泡玛特摆一起” ↗</button></div>
+</section>
+<section class="collision-section section" id="collision"><div class="section-heading"><div><span class="section-number">碰碰车剧场 / AN ACCIDENT OF WORDS</span><h2>两句话，<br>在这里撞了一下。</h2></div><p>点击、拖动、交换位置。<br>原句来自聊天，相遇发生在此刻。</p></div><div class="collision-stage" id="collisionStage"><div class="collision-word" aria-hidden="true">碰！</div><article class="collision-card first" id="collisionA" tabindex="0" aria-label="第一张拼贴纸条，可拖动"></article><article class="collision-card second" id="collisionB" tabindex="0" aria-label="第二张拼贴纸条，可拖动"></article><span class="collision-caption">策展拼贴 / 这两句话不表示原来互相回应</span></div><div class="collision-tools"><button class="yellow-button" id="collideBtn">让它们再碰一次 ✳</button><button class="text-button" id="swapBtn">交换座位 ⇄</button></div></section>
+<section class="gallery-section section" id="gallery">
+  <div class="section-heading"><div><span class="section-number">04 / LOST FRAMES</span><h2>掉帧的房间<span class="tiny-star">✳</span></h2></div><p>有人发来一张图。<br>后来，它就住在这里了。</p></div>
+  <div class="filter-row" id="galleryFilters" aria-label="图片分类"><button class="active" data-filter="all" aria-pressed="true">全部拾遗</button><button data-filter="chat" aria-pressed="false">聊天里捡到的</button><button data-filter="paper" aria-pressed="false">纸与机器</button><button data-filter="night" aria-pressed="false">夜间电流</button><span>点击图像，看一看「然后呢」</span></div>
+  <div class="gallery-grid" id="galleryGrid"></div><button class="outline-button" id="morePhotos">再往房间里走一点 ↓</button>
+</section>
+<section class="night-cinema section" id="cinema"><div class="section-heading"><div><span class="section-number">486露天放映 / LATE NIGHT PICTURES</span><h2>有些画面，<br>一直没走。</h2></div><p>八段聊天里的小循环。<br>亲自按下播放键。</p></div><div class="cinema-layout"><div class="cinema-screen"><img id="cinemaFrame" src="assets/motion-poster-11.webp" alt="所有窗口都亮了"><span class="cinema-osd" id="cinemaOsd">PAUSED / 停在这一帧</span><button id="cinemaPlay" aria-label="播放动图">▶</button></div><div class="cinema-program" id="cinemaProgram"></div></div><div class="cinema-footer"><span id="cinemaTitle">所有窗口都亮了</span><button class="text-button" id="cinemaContext">谁把它发到了这里 ↗</button></div></section>
+<section class="phone-section section" id="phone"><div class="phone-layout"><div class="phone-art"><img loading="lazy" src="assets/extra-120.webp" alt="旧电脑的开始菜单"><span class="phone-neon">你在吗？</span><div class="phone-caption">街角电话亭 / SOMEONE AT THE OTHER END</div></div><div class="phone-terminal"><span class="section-number">不必记得电话号码</span><h2>给过去，<br>拨一个电话。</h2><div class="phone-display" id="phoneDisplay"><p>接起听筒，选一句开场白。</p><small>听筒另一端，是曾经发在群里的话。</small></div><div class="phone-keys"><button data-dial="你好">01 / 你好</button><button data-dial="晚安">02 / 晚安</button><button data-dial="在吗">03 / 在吗</button><button data-dial="想你">04 / 想你</button></div></div></div></section>
+<section class="convenience section" id="shop"><div class="section-heading"><div><span class="section-number">24H / 凌晨便利店</span><h2>买不到的东西，<br>都摆在这里。</h2></div><p>一枚想象中的硬币，<br>换一件路过的小事。</p></div><div class="shop-layout"><div class="shop-shelf" id="shopShelf"></div><div class="shop-receipt"><span>486 STORE / 小票</span><h3>今晚需要<br>一点什么？</h3><div id="receiptText"><p>小猫、拥抱、一场梦。<br>本店不收真钱。</p></div><button class="ink-button" id="vendBtn">投一枚想象的硬币 ◉</button></div></div></section>
+<section class="anthology section" id="anthology"><div class="section-heading"><div><span class="section-number">05 / 怪话经 · 编辑中</span><h2>我们的庸见辞典</h2></div><p>散在表格里的话，<br>终于装订成册。</p></div><div class="anthology-shelves" id="anthologyShelves"></div></section>
+<section class="ranking-section section" id="rankings"><div class="rank-title"><span class="section-number">街道赛事特别刊 / THE OVERRATED 1000</span><h2>史上最被高估的<br><em>一千名</em>碰碰车运动员</h2><p>“wow写了一千个的我们真厉害”</p><button class="yellow-button" id="rankBtn">翻开完整榜单 ↗</button></div><div class="rank-preview" id="rankPreview"></div></section>
+<section class="side-streets section" id="sidestreets"><span class="section-number">06 / 走到一个岔路口</span><div class="street-grid">
+  <button class="street-card coffee" data-topic="代数"><img loading="lazy" src="assets/gallery-2.webp" alt="数学书中的问题"><span class="street-card-copy"><small>一张桌子，许多尚未解决的问题</small><strong>代数学家<br>咖啡</strong><span>我到咖啡馆了，你们人呢 ↗</span></span></button>
+  <button class="street-card machine" data-topic="机器"><img loading="lazy" src="assets/gallery-6.webp" alt="计算机会恋爱吗的书页"><span class="street-card-copy"><small>CAN COMPUTERS FALL IN LOVE?</small><strong>机器<br>与情书</strong><span>打开另一扇窗 ↗</span></span></button>
+  <button class="street-card games" data-topic="游戏"><img loading="lazy" src="assets/chat-33.webp" alt="蓝白色的抽象光影"><span class="street-card-copy"><small>下一关，可能就在这里</small><strong>天素罗<br>游乐场</strong><span>进入游戏与谜题的对话 ↗</span></span></button>
+</div></section>
+<section class="stories section" id="stories"><div class="section-heading"><div><span class="section-number">06 / 今晚可以读慢一点</span><h2>大运故事会</h2></div><p>长一点的句子，<br>留给晚一点的你。</p></div><div class="story-layout"><div class="story-art"><img loading="lazy" src="assets/gallery-5.webp" alt="收藏的超现实主义拼贴图像"><span>沉没的大教堂 / 图像收藏</span></div><div class="story-list" id="storyList"></div></div><button class="text-button" id="moreStories">换一叠故事 ↗</button></section>
+<section class="archive section" id="archive"><div class="section-heading"><div><span class="section-number">07 / THE STREET REMEMBERS</span><h2>你是不是在找<br>那句话<span class="question-mark">？</span></h2></div><p>65,172 条记录。<br>2025.12.09 — 2026.09.12</p></div>
+  <form id="searchForm" class="search-form"><label class="search-input"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="试试「大运」「晚安」「人格」" aria-label="搜索聊天内容"><button type="submit">找一找 ↗</button></label><div class="search-options"><label>说话的人 <select id="personFilter"><option value="">所有人</option></select></label><label>某一天 <input id="dateFilter" type="date" min="2025-12-09" max="2026-09-12"></label><label class="checkbox-label"><input type="checkbox" id="systemFilter">包括系统记录</label><button type="button" class="text-button" id="clearSearch">清空条件</button></div></form>
+  <div id="searchStatus" class="search-status" aria-live="polite">档案还在抽屉里。输入一句话，或直接点「找一找」。</div><div id="searchResults" class="search-results"></div><div class="pagination" id="pagination" hidden><button id="prevPage">← 上一页</button><span id="pageInfo"></span><button id="nextPage">下一页 →</button></div>
+  <p class="archive-note">原文保留群聊语境，发送不等于原创或赞同。图片精选可查看原图；未收录的媒体保留文字标记。</p>
+</section>
+<section class="guest-wall section" id="wall"><div class="section-heading"><div><span class="section-number">临走之前 / LEAVE A LITTLE SOMETHING</span><h2>在墙上留一句。</h2></div><p>只存在于你的浏览器里。<br>像写在一本书的空白页上。</p></div><form class="guest-form" id="guestForm"><textarea id="guestText" maxlength="160" placeholder="你只需要有一句怪话就足够了。" aria-label="你的街道便签" required></textarea><button type="submit" class="yellow-button">贴上去 ↗</button></form><div class="guest-notes" id="guestNotes"></div></section>
+<footer id="south"><div class="footer-top"><span>南向公路 / SOUTHBOUND</span><button class="text-button" id="aboutBtn">关于这条街 ↗</button></div><p>因为南边<br>才是你的目的<span>↘</span></p><div class="footer-bottom"><a href="#home">回486号 ↑</a><span>记录到这里，街道还在。</span><span>碰碰车大道 © 2026</span></div></footer>
+</main>
+<dialog id="reader"><div class="dialog-bar"><span id="dialogLabel">486 / 街道档案</span><button id="closeDialog" aria-label="关闭阅读窗口">关闭 ×</button></div><div id="dialogBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<nav class="walking-bar" aria-label="沿街漫游"><button id="walkPrev" aria-label="上一个街区">←</button><button id="walkMap">你在街口 / 打开地图</button><button id="walkNext" aria-label="下一个街区">→</button></nav>
+</body></html>
